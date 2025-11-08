@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [ ! -d out ]; then
+
+if [ ! -f maybe-i-planner.jar ]; then
   ./build.sh
 fi
-java -cp out com.ilove.construccion.Main "$@"
+
+java -jar maybe-i-planner.jar "$@"

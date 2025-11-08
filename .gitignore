@@ -1,1 +1,4 @@
 out/
+out-test/
+maybe-i-planner.jar
+*.log

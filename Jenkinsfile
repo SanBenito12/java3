@@ -17,6 +17,11 @@ pipeline {
                 sh './build.sh'
             }
         }
+        stage('Unit Tests') {
+            steps {
+                sh './test.sh'
+            }
+        }
         stage('Smoke Test (--demo)') {
             steps {
                 sh './ci-smoke-test.sh'
@@ -24,7 +29,7 @@ pipeline {
         }
         stage('Publicar artefactos') {
             steps {
-                archiveArtifacts artifacts: 'out/**/*.class', fingerprint: true
+                archiveArtifacts artifacts: 'maybe-i-planner.jar,out/**/*.class', fingerprint: true
             }
         }
     }
